@@ -1,0 +1,337 @@
+/* ==================== CARDS COMPONENTS ==================== */
+
+/* Base card */
+.card {
+    background-color: var(--bg-container);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 8px var(--shadow);
+    overflow: hidden;
+    transition: all var(--transition-fast);
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* Card header */
+.card-header {
+    padding: var(--space-lg);
+    border-bottom: 1px solid var(--modal-border);
+    background-color: var(--bg-hover);
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+/* Card body */
+.card-body {
+    padding: var(--space-lg);
+}
+
+/* Card footer */
+.card-footer {
+    padding: var(--space-lg);
+    border-top: 1px solid var(--modal-border);
+    background-color: var(--bg-hover);
+}
+
+/* Card with image */
+.card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Card variants */
+.card-primary {
+    border-color: var(--primary-color);
+}
+
+.card-primary .card-header {
+    background: var(--primary-gradient);
+    color: var(--text-on-primary);
+    border-bottom: none;
+}
+
+.card-success {
+    border-color: var(--success-bg);
+}
+
+.card-success .card-header {
+    background-color: var(--success-bg);
+    color: white;
+    border-bottom: none;
+}
+
+.card-danger {
+    border-color: var(--delete-bg);
+}
+
+.card-danger .card-header {
+    background-color: var(--delete-bg);
+    color: white;
+    border-bottom: none;
+}
+
+/* Card grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-lg);
+}
+
+/* Library card */
+.library-card {
+    background-color: var(--bg-container);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.library-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 16px var(--shadow-lg);
+    transform: translateX(-5px);
+}
+
+[dir="ltr"] .library-card:hover {
+    transform: translateX(5px);
+}
+
+.library-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+.library-card-icon {
+    font-size: 32px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-gradient);
+    border-radius: var(--radius-md);
+}
+
+.library-card-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin: 0;
+}
+
+.library-card-description {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Lesson card */
+.lesson-card {
+    background-color: var(--bg-container);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.lesson-card:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--primary-color);
+    transform: translateX(-3px);
+}
+
+[dir="ltr"] .lesson-card:hover {
+    transform: translateX(3px);
+}
+
+.lesson-card-title {
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    margin-bottom: var(--space-xs);
+}
+
+.lesson-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+/* Chat card */
+.chat-card {
+    background-color: var(--bg-container);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.chat-card:hover {
+    background-color: var(--bg-hover);
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.chat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-sm);
+}
+
+.chat-card-title {
+    font-weight: 600;
+    font-size: var(--font-size-md);
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-card-actions {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.chat-card-action-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-hover);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: var(--font-size-sm);
+}
+
+.chat-card-action-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.chat-card-action-btn.delete:hover {
+    background-color: var(--delete-bg);
+}
+
+.chat-card-preview {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-sm);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.chat-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.chat-card-pin {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 24px;
+    height: 24px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+}
+
+[dir="ltr"] .chat-card-pin {
+    left: auto;
+    right: 10px;
+}
+
+/* Info card */
+.info-card {
+    background-color: var(--bg-info);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.info-card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.info-card-icon {
+    font-size: 20px;
+}
+
+.info-card-content {
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+/* Stat card */
+.stat-card {
+    background-color: var(--bg-container);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    text-align: center;
+}
+
+.stat-card-value {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--space-sm);
+}
+
+.stat-card-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.stat-card-icon {
+    font-size: 32px;
+    margin-bottom: var(--space-sm);
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-header,
+    .card-body,
+    .card-footer {
+        padding: var(--space-md);
+    }
+}

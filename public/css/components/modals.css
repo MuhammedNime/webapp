@@ -1,0 +1,190 @@
+/* ==================== MODALS ==================== */
+
+/* Modal overlay */
+.app-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: var(--z-modal);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    animation: fadeIn var(--transition-fast) ease-in;
+}
+
+.app-modal.show {
+    display: flex;
+}
+
+/* Modal content */
+.modal-content {
+    background-color: var(--modal-bg);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    animation: slideIn var(--transition-base) ease-out;
+}
+
+.modal-content-lg {
+    max-width: 900px;
+}
+
+.modal-content-xl {
+    max-width: 1200px;
+}
+
+.modal-content-full {
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+/* Modal header */
+.modal-header {
+    padding: var(--space-lg);
+    border-bottom: 1px solid var(--modal-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-gradient);
+    color: var(--text-on-primary);
+}
+
+.modal-header h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Modal body */
+.modal-body {
+    padding: var(--space-lg);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* Modal footer */
+.modal-footer {
+    padding: var(--space-lg);
+    border-top: 1px solid var(--modal-border);
+    display: flex;
+    gap: var(--space-md);
+    justify-content: flex-end;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    margin-top: var(--space-lg);
+}
+
+/* Modal sizes */
+.modal-sm .modal-content {
+    max-width: 400px;
+}
+
+.modal-md .modal-content {
+    max-width: 600px;
+}
+
+.modal-lg .modal-content {
+    max-width: 800px;
+}
+
+/* Modal animation variants */
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-slide-up .modal-content {
+    animation: modalSlideUp var(--transition-base) ease-out;
+}
+
+.modal-zoom .modal-content {
+    animation: modalZoomIn var(--transition-base) ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app-modal {
+        padding: var(--space-sm);
+    }
+    
+    .modal-content {
+        max-width: 100%;
+        max-height: 95vh;
+        border-radius: var(--radius-lg);
+    }
+    
+    .modal-header {
+        padding: var(--space-md);
+    }
+    
+    .modal-body {
+        padding: var(--space-md);
+    }
+    
+    .modal-footer {
+        padding: var(--space-md);
+        flex-direction: column;
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+    }
+}
+
+/* Specific modal styles */
+#authModal .modal-header {
+    background: var(--primary-gradient);
+}
+
+#libraryModal .modal-content {
+    max-width: 900px;
+}
+
+#savedChatsModal .modal-content {
+    max-width: 800px;
+}
+
+#drawingModal .modal-content {
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+#geometry-workspace-modal .modal-content,
+#matrix-workspace-modal .modal-content,
+#calculus-workspace-modal .modal-content {
+    max-width: 1200px;
+    max-height: 90vh;
+}

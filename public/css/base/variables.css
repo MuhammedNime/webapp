@@ -1,0 +1,80 @@
+/* ==================== CSS VARIABLES (MODERN MATH THEME) ==================== */
+:root {
+    /* Primary Brand Colors */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary-color: #667eea;
+    --primary-hover: #5568d3;
+    --accent-color: #f093fb;
+    --accent-secondary: #4facfe;
+    
+    /* Background System */
+    --bg-body: #f5f7fa;
+    --bg-container: #ffffff;
+    --bg-messages: #fafbfc;
+    --bg-input-area: #ffffff;
+    --bg-input: #f8f9fa;
+    --bg-hover: #f1f5f9;
+    --bg-info: #e3f2fd;
+    
+    /* Message Bubbles */
+    --bg-outgoing: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-incoming: #ffffff;
+    --bubble-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+    
+    /* Text Colors */
+    --text-color: #2d3748;
+    --text-secondary: #718096;
+    --text-on-primary: #ffffff;
+    --placeholder: #a0aec0;
+    
+    /* Math Expression Theme */
+    --math-bg: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    --math-border: #b794f6;
+    --math-shadow: 0 2px 8px rgba(139, 92, 246, 0.2);
+    
+    /* UI Elements */
+    --modal-bg: #ffffff;
+    --modal-border: #e2e8f0;
+    --delete-bg: #f56565;
+    --success-bg: #48bb78;
+    --secondary-bg: #718096;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --shadow-lg: rgba(102, 126, 234, 0.15);
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    
+    /* Spacing System */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    
+    /* Typography */
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 32px;
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 300ms ease;
+    --transition-slow: 500ms ease;
+    
+    /* Z-index layers */
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+}

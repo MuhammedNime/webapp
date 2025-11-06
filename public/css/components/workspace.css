@@ -1,0 +1,380 @@
+/* ==================== WORKSPACE COMPONENTS ==================== */
+
+/* Workspace modal specific styles */
+.workspace-modal .modal-content {
+    max-width: 1200px;
+    max-height: 90vh;
+}
+
+/* Workspace toolbar */
+.workspace-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background-color: var(--bg-hover);
+    border-bottom: 1px solid var(--modal-border);
+    flex-wrap: wrap;
+}
+
+.workspace-tool-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-container);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 18px;
+}
+
+.workspace-tool-btn:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.workspace-tool-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.workspace-divider {
+    width: 1px;
+    height: 30px;
+    background-color: var(--modal-border);
+    margin: 0 var(--space-sm);
+}
+
+/* Workspace canvas area */
+.workspace-canvas-container {
+    position: relative;
+    flex: 1;
+    background-color: var(--bg-body);
+    overflow: hidden;
+}
+
+#geometry-canvas,
+#drawingCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    background-color: var(--bg-container);
+}
+
+#geometry-canvas {
+    background-image: 
+        linear-gradient(var(--modal-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--modal-border) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Workspace inspector panel */
+.workspace-inspector {
+    width: 300px;
+    background-color: var(--bg-container);
+    border-right: 1px solid var(--modal-border);
+    padding: var(--space-md);
+    overflow-y: auto;
+}
+
+[dir="ltr"] .workspace-inspector {
+    border-right: none;
+    border-left: 1px solid var(--modal-border);
+}
+
+.inspector-section {
+    margin-bottom: var(--space-lg);
+}
+
+.inspector-section-title {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    color: var(--primary-color);
+}
+
+.inspector-property {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm);
+    background-color: var(--bg-hover);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-xs);
+}
+
+.inspector-property-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.inspector-property-value {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Matrix workspace grid */
+.matrix-grid {
+    display: inline-grid;
+    gap: 4px;
+    padding: var(--space-md);
+    background-color: var(--bg-hover);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-md);
+}
+
+.matrix-cell {
+    width: 60px;
+    height: 40px;
+    text-align: center;
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-input);
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-fast);
+}
+
+.matrix-cell:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+    outline: none;
+}
+
+.matrix-cell:hover {
+    background-color: var(--bg-container);
+}
+
+.matrix-controls {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.matrix-control-btn {
+    padding: 8px 16px;
+    background-color: var(--bg-hover);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: var(--font-size-sm);
+}
+
+.matrix-control-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Calculus workspace */
+.calculus-params-fieldset {
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.calculus-params-legend {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--primary-color);
+    padding: 0 var(--space-sm);
+}
+
+.calculus-param-group {
+    margin-bottom: var(--space-md);
+}
+
+.calculus-param-group:last-child {
+    margin-bottom: 0;
+}
+
+/* Drawing tools */
+.drawing-tools {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+    padding: var(--space-md);
+    background-color: var(--bg-hover);
+    border-bottom: 1px solid var(--modal-border);
+    flex-wrap: wrap;
+}
+
+.drawing-tool-group {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.drawing-tool-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-left: var(--space-sm);
+}
+
+[dir="ltr"] .drawing-tool-label {
+    margin-left: 0;
+    margin-right: var(--space-sm);
+}
+
+.color-picker,
+.pen-width-slider {
+    cursor: pointer;
+}
+
+.color-picker {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--modal-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+/* Calculator workspace */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm);
+    padding: var(--space-md);
+}
+
+.calc-button {
+    padding: 20px;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    background-color: var(--bg-hover);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    user-select: none;
+}
+
+.calc-button:hover {
+    background-color: var(--bg-input);
+    transform: scale(1.05);
+}
+
+.calc-button:active {
+    transform: scale(0.95);
+}
+
+.calc-button.operator {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.calc-button.function {
+    background-color: var(--accent-secondary);
+    color: white;
+}
+
+.calc-button.equals {
+    background: var(--primary-gradient);
+    color: white;
+    grid-column: span 2;
+}
+
+.calc-screen {
+    padding: var(--space-lg);
+    background-color: var(--bg-input);
+    border: 2px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    text-align: left;
+    font-size: var(--font-size-2xl);
+    font-family: 'Courier New', monospace;
+    min-height: 80px;
+    word-wrap: break-word;
+    margin-bottom: var(--space-md);
+}
+
+[dir="rtl"] .calc-screen {
+    text-align: right;
+}
+
+/* Workspace result panel */
+.workspace-result {
+    padding: var(--space-lg);
+    background-color: var(--bg-info);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--radius-md);
+    margin-top: var(--space-md);
+}
+
+.workspace-result-title {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: var(--space-sm);
+}
+
+.workspace-result-content {
+    font-size: var(--font-size-md);
+    line-height: 1.8;
+}
+
+/* Workspace layout */
+.workspace-layout {
+    display: flex;
+    height: calc(100vh - 200px);
+}
+
+.workspace-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .workspace-layout {
+        flex-direction: column;
+    }
+    
+    .workspace-inspector {
+        width: 100%;
+        max-height: 300px;
+        border-right: none;
+        border-bottom: 1px solid var(--modal-border);
+    }
+    
+    .calculator-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-xs);
+        padding: var(--space-sm);
+    }
+    
+    .calc-button {
+        padding: 15px;
+        font-size: var(--font-size-md);
+    }
+    
+    .matrix-cell {
+        width: 50px;
+        height: 35px;
+    }
+    
+    .workspace-toolbar {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    
+    .workspace-toolbar::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .calc-screen {
+        font-size: var(--font-size-xl);
+        padding: var(--space-md);
+        min-height: 60px;
+    }
+}

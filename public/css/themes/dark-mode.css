@@ -1,0 +1,73 @@
+/* ==================== DARK MODE THEME ==================== */
+.dark-mode {
+    /* Dark Mode - Premium Feel */
+    --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+    --primary-color: #7c3aed;
+    --primary-hover: #6d28d9;
+    --accent-color: #ec4899;
+    --accent-secondary: #3b82f6;
+    
+    --bg-body: #0f172a;
+    --bg-container: #1e293b;
+    --bg-messages: #0f172a;
+    --bg-input-area: #1e293b;
+    --bg-input: #334155;
+    --bg-hover: #334155;
+    --bg-info: #1e3a8a;
+    
+    --bg-outgoing: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+    --bg-incoming: #1e293b;
+    --bubble-shadow: 0 4px 20px rgba(124, 58, 237, 0.25);
+    
+    --text-color: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-on-primary: #ffffff;
+    --placeholder: #94a3b8;
+    
+    --math-bg: linear-gradient(135deg, #5b21b6 0%, #1e40af 100%);
+    --math-border: #8b5cf6;
+    --math-shadow: 0 2px 12px rgba(139, 92, 246, 0.3);
+    
+    --modal-bg: #1e293b;
+    --modal-border: #334155;
+    --delete-bg: #dc2626;
+    --success-bg: #059669;
+    --secondary-bg: #64748b;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-lg: rgba(124, 58, 237, 0.2);
+}
+
+/* Dark mode specific adjustments */
+.dark-mode img {
+    opacity: 0.9;
+}
+
+.dark-mode .message-incoming {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .button:hover {
+    filter: brightness(1.2);
+}
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select {
+    border-color: var(--modal-border);
+}
+
+.dark-mode input:focus,
+.dark-mode textarea:focus,
+.dark-mode select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.dark-mode .katex {
+    color: var(--text-color);
+}
+
+.dark-mode code {
+    background-color: var(--bg-input);
+    color: var(--accent-color);
+}

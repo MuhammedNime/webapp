@@ -1,0 +1,321 @@
+/* ==================== FORMS ==================== */
+
+/* Form groups */
+.form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.form-label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    margin-bottom: var(--space-sm);
+    color: var(--text-color);
+}
+
+.form-label-required::after {
+    content: " *";
+    color: var(--delete-bg);
+}
+
+/* Input fields */
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: var(--font-size-md);
+    background-color: var(--bg-input);
+    border: 2px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    color: var(--text-color);
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-input:disabled,
+.form-textarea:disabled,
+.form-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--bg-hover);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--placeholder);
+}
+
+/* Textarea */
+.form-textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Select */
+.form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23718096' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    padding-left: 40px;
+}
+
+[dir="ltr"] .form-select {
+    background-position: right 12px center;
+    padding-left: 16px;
+    padding-right: 40px;
+}
+
+/* Checkboxes and radio buttons */
+.form-checkbox,
+.form-radio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    user-select: none;
+}
+
+.form-checkbox input[type="checkbox"],
+.form-radio input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+/* File input */
+.form-file {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.form-file-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 12px 24px;
+    background-color: var(--bg-hover);
+    border: 2px dashed var(--modal-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.form-file-label:hover {
+    border-color: var(--primary-color);
+    background-color: var(--bg-input);
+}
+
+.form-file input[type="file"] {
+    display: none;
+}
+
+/* Input groups */
+.input-group {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.input-group .form-input {
+    flex: 1;
+}
+
+.input-group-prepend,
+.input-group-append {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: var(--bg-hover);
+    border: 2px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+}
+
+.input-group-prepend {
+    border-left-radius: var(--radius-md);
+    border-right-radius: 0;
+}
+
+.input-group-append {
+    border-right-radius: var(--radius-md);
+    border-left-radius: 0;
+}
+
+/* Form validation */
+.form-input.is-valid,
+.form-textarea.is-valid,
+.form-select.is-valid {
+    border-color: var(--success-bg);
+}
+
+.form-input.is-invalid,
+.form-textarea.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--delete-bg);
+}
+
+.form-feedback {
+    margin-top: var(--space-sm);
+    font-size: var(--font-size-sm);
+}
+
+.form-feedback.valid {
+    color: var(--success-bg);
+}
+
+.form-feedback.invalid {
+    color: var(--delete-bg);
+}
+
+/* Math input (MathLive) */
+.math-input {
+    width: 100%;
+    min-height: 60px;
+    padding: var(--space-md);
+    background-color: var(--bg-input);
+    border: 2px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-lg);
+    transition: all var(--transition-fast);
+}
+
+.math-input:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Search input */
+.search-input {
+    position: relative;
+}
+
+.search-input input {
+    padding-right: 40px;
+}
+
+[dir="ltr"] .search-input input {
+    padding-right: 16px;
+    padding-left: 40px;
+}
+
+.search-input-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+[dir="ltr"] .search-input-icon {
+    left: auto;
+    right: 12px;
+}
+
+/* Switch toggle */
+.form-switch {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    user-select: none;
+}
+
+.form-switch input[type="checkbox"] {
+    display: none;
+}
+
+.form-switch-slider {
+    position: relative;
+    width: 48px;
+    height: 24px;
+    background-color: var(--secondary-bg);
+    border-radius: 12px;
+    transition: background-color var(--transition-fast);
+}
+
+.form-switch-slider::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform var(--transition-fast);
+}
+
+[dir="ltr"] .form-switch-slider::before {
+    right: auto;
+    left: 2px;
+}
+
+.form-switch input[type="checkbox"]:checked + .form-switch-slider {
+    background-color: var(--primary-color);
+}
+
+.form-switch input[type="checkbox"]:checked + .form-switch-slider::before {
+    transform: translateX(-24px);
+}
+
+[dir="ltr"] .form-switch input[type="checkbox"]:checked + .form-switch-slider::before {
+    transform: translateX(24px);
+}
+
+/* Range input */
+.form-range {
+    width: 100%;
+    height: 6px;
+    background: var(--bg-hover);
+    border-radius: 3px;
+    outline: none;
+    opacity: 0.9;
+    transition: opacity var(--transition-fast);
+}
+
+.form-range:hover {
+    opacity: 1;
+}
+
+.form-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.form-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .input-group {
+        flex-direction: column;
+    }
+    
+    .input-group-prepend,
+    .input-group-append {
+        border-radius: var(--radius-md);
+    }
+}

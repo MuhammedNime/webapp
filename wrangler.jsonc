@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/wrangler@3/config-schema.json",
+  "name": "math-assistant",
+  "compatibility_date": "2024-01-01",
+  "pages_build_output_dir": "./public"
+}

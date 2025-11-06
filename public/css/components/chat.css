@@ -1,0 +1,289 @@
+/* ==================== CHAT COMPONENTS ==================== */
+
+/* Chat container */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: var(--bg-container);
+    box-shadow: 0 0 20px var(--shadow);
+}
+
+/* Chat header */
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--primary-gradient);
+    color: var(--text-on-primary);
+    box-shadow: 0 2px 10px var(--shadow);
+}
+
+.chat-header h1 {
+    font-size: var(--font-size-xl);
+    margin: 0;
+}
+
+.chat-header-actions {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+/* Chat messages area */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-lg);
+    background-color: var(--bg-messages);
+    scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Message bubbles */
+.message {
+    display: flex;
+    margin-bottom: var(--space-lg);
+    animation: slideIn var(--transition-base) ease-out;
+}
+
+.message-outgoing {
+    justify-content: flex-end;
+}
+
+.message-incoming {
+    justify-content: flex-start;
+}
+
+.message-bubble {
+    max-width: 75%;
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--bubble-shadow);
+    word-wrap: break-word;
+    position: relative;
+}
+
+.message-outgoing .message-bubble {
+    background: var(--bg-outgoing);
+    color: var(--text-on-primary);
+    border-bottom-left-radius: var(--radius-sm);
+}
+
+.message-incoming .message-bubble {
+    background-color: var(--bg-incoming);
+    color: var(--text-color);
+    border-bottom-right-radius: var(--radius-sm);
+    border: 1px solid var(--modal-border);
+}
+
+/* Message content */
+.message-text {
+    line-height: 1.6;
+    margin-bottom: var(--space-sm);
+}
+
+.message-text:last-child {
+    margin-bottom: 0;
+}
+
+.message-image {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    margin-top: var(--space-sm);
+}
+
+.message-timestamp {
+    font-size: var(--font-size-xs);
+    opacity: 0.7;
+    margin-top: var(--space-sm);
+    display: block;
+}
+
+/* Message actions */
+.message-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.message-bubble:hover .message-actions {
+    opacity: 1;
+}
+
+.message-action-btn {
+    padding: 4px 8px;
+    font-size: var(--font-size-xs);
+    background-color: rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.message-action-btn:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+}
+
+/* Chat input area */
+.chat-input-area {
+    padding: var(--space-lg);
+    background-color: var(--bg-input-area);
+    border-top: 1px solid var(--modal-border);
+    box-shadow: 0 -2px 10px var(--shadow);
+}
+
+.input-container {
+    display: flex;
+    gap: var(--space-md);
+    align-items: flex-end;
+}
+
+/* Editor area */
+.editor-area {
+    flex: 1;
+    min-height: 60px;
+    max-height: 200px;
+    padding: var(--space-md);
+    background-color: var(--bg-input);
+    border: 2px solid var(--modal-border);
+    border-radius: var(--radius-md);
+    overflow-y: auto;
+    font-size: var(--font-size-md);
+    line-height: 1.6;
+    transition: all var(--transition-fast);
+    cursor: text;
+}
+
+.editor-area:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.editor-area:empty:not(:focus)::before {
+    content: attr(data-placeholder);
+    color: var(--placeholder);
+    pointer-events: none;
+}
+
+/* Attached image preview */
+.attached-image-preview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    background-color: var(--bg-hover);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-sm);
+}
+
+.attached-image-preview img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.remove-image-btn {
+    margin-right: auto;
+    padding: 4px 8px;
+    background-color: var(--delete-bg);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+}
+
+/* Typing indicator */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.typing-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--text-secondary);
+    border-radius: 50%;
+    animation: typingDot 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typingDot {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chat-container {
+        height: 100vh;
+    }
+    
+    .chat-messages {
+        padding: var(--space-md);
+    }
+    
+    .message-bubble {
+        max-width: 85%;
+    }
+    
+    .chat-input-area {
+        padding: var(--space-md);
+    }
+    
+    .editor-area {
+        min-height: 50px;
+    }
+}
+
+/* RTL support */
+[dir="rtl"] .message-outgoing {
+    justify-content: flex-start;
+}
+
+[dir="rtl"] .message-incoming {
+    justify-content: flex-end;
+}
+
+[dir="rtl"] .message-outgoing .message-bubble {
+    border-bottom-left-radius: var(--radius-lg);
+    border-bottom-right-radius: var(--radius-sm);
+}
+
+[dir="rtl"] .message-incoming .message-bubble {
+    border-bottom-right-radius: var(--radius-lg);
+    border-bottom-left-radius: var(--radius-sm);
+}
